@@ -15,6 +15,8 @@
 
 ### 选择客户端
 
+各客户端的填写值和 JSON 文件见[配置示例](examples/README.md)。
+
 | 客户端 | 怎么添加 |
 | --- | --- |
 | **WorkBuddy** | 在「专家·技能·连接器」中打开「自定义连接器」，将 [JSON 配置](examples/workbuddy.mcp.json)中的 `baifenkao` 加入现有的 `mcpServers`，保存后启用连接器。 [图文步骤](https://docs.baifenkao.com/ai/connect.html#在-workbuddy-中添加) |
