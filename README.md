@@ -2,14 +2,7 @@
 
 [百分考](https://www.baifenkao.com/) 官方 MCP Server，支持通过 AI 助手整理题库、组卷发考与成绩复盘。
 
-## 可以做什么
-
-- 整理 Word、Excel 等资料中的试题，核对题目和答案后导入指定题库。附件须由支持读取附件的 AI 客户端提供。
-- 用整理好的试题或已有试卷创建并发布考试，支持登录考试与免登录考试。
-- 查看考试通过率、分数分布和逐题零分率，辅助考后复盘。
-- 查询考试安排、试卷、刷题效果和学习进度。工具可访问的范围以授权管理员的权限为准。
-
-## 快速开始
+## 连接 AI 助手
 
 | 项目 | 配置 |
 | --- | --- |
@@ -18,23 +11,34 @@
 | 传输方式 | Streamable HTTP（部分客户端显示为 HTTP） |
 | 授权方式 | 浏览器 OAuth，使用百分考管理员账号确认企业和权限 |
 
-1. 按客户端的说明添加连接器。环境变量和 API Key 无需配置，自定义请求头留空。
-2. 按客户端提示打开浏览器，登录百分考并确认授权。
-3. 在对话中启用连接器，发送「请用百分考查一下我当前连接的是哪个企业」。确认返回的企业是刚才授权的企业。
+首次连接请准备百分考管理员账号。环境变量和 API Key 无需配置，自定义请求头留空。
 
-### WorkBuddy
+### 选择客户端
 
-打开「自定义连接器」，把 [WorkBuddy 配置示例](examples/workbuddy.mcp.json)中的 `baifenkao` 加入现有的 `mcpServers`，保存后启用连接器并授权。 [图文步骤](https://docs.baifenkao.com/ai/connect.html#在-workbuddy-中添加)
+| 客户端 | 怎么添加 |
+| --- | --- |
+| **WorkBuddy** | 在「专家·技能·连接器」中打开「自定义连接器」，将 [JSON 配置](examples/workbuddy.mcp.json)中的 `baifenkao` 加入现有的 `mcpServers`，保存后启用连接器。 [图文步骤](https://docs.baifenkao.com/ai/connect.html#在-workbuddy-中添加) |
+| **千问办公** | 在「扩展 → 连接器」中添加连接器，选择「手动填写配置」，类型选 **Streamable HTTP**，填入上表的连接器名称和地址。 [图文步骤](https://docs.baifenkao.com/ai/connect.html#在千问办公中添加) |
+| **豆包工作** | 在「插件·技能·伙伴 → 插件」中新建自定义连接器，传输类型选 **HTTP**，填入上表的连接器名称和地址。 [图文步骤](https://docs.baifenkao.com/ai/connect.html#在豆包工作中添加) |
+| **DeepSeek Harness、Codex、Claude Code** | 把帮助中心的连接提示词发给 AI，按提示添加。 [复制提示词](https://docs.baifenkao.com/ai/connect.html#让-ai-添加连接器) |
 
-### Cursor
+### 授权和验证
 
-将 [Cursor 配置示例](examples/cursor.mcp.json)中的 `baifenkao` 加入 `mcp.json` 的 `mcpServers`，保存后在 Cursor 的 MCP 设置中启用并按提示授权。
+1. 在客户端点击「连接」「认证」或「去授权」。
+2. 在浏览器中核对客户端名称、授权企业和管理员身份，点击「授权并返回」。
+3. 回到 AI 对话，启用「百分考」连接器，发送「请用百分考查一下我当前连接的是哪个企业」，核对返回的企业名称。
 
-### Claude Desktop
+### 其他客户端
 
-在 Claude 的 **Connectors** 中添加自定义远程连接器，填入服务地址 `https://api.baifenkao.com/mcp`，并按提示完成浏览器授权。添加入口随套餐和组织权限而异。 [Claude 远程连接器说明](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- **Cursor** 可将 [配置示例](examples/cursor.mcp.json)中的 `baifenkao` 加入 `mcp.json` 的 `mcpServers`。
+- **Claude Desktop** 可在 **Connectors** 中用上表的地址添加自定义远程连接器。 [Claude 远程连接器说明](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-千问办公、豆包工作、Codex 和 Claude Code 的接入方法见[百分考帮助中心](https://docs.baifenkao.com/ai/connect.html)。
+## 可以做什么
+
+- 整理 Word、Excel 等资料中的试题，核对题目和答案后导入指定题库。附件须由支持读取附件的 AI 客户端提供。
+- 用整理好的试题或已有试卷创建并发布考试，支持登录考试与免登录考试。
+- 查看考试通过率、分数分布和逐题零分率，辅助考后复盘。
+- 查询考试安排、试卷、刷题效果和学习进度。工具可访问的范围以授权管理员的权限为准。
 
 ## 相关链接
 
