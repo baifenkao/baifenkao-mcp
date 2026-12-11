@@ -1,0 +1,6 @@
+{
+  "服务器名称": "baifenkao",
+  "传输类型": "HTTP",
+  "服务器 URL": "https://api.baifenkao.com/mcp",
+  "自定义 Headers": ""
+}

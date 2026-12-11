@@ -1,0 +1,5 @@
+{
+  "服务器名称": "baifenkao",
+  "类型": "Streamable HTTP",
+  "服务器地址": "https://api.baifenkao.com/mcp"
+}
