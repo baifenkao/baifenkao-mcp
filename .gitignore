@@ -1,0 +1,14 @@
+/.bfk-local/
+/.codex/
+/.codex-*
+/tmp/
+/_tmp/
+/.tmp/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tmp
+__pycache__/
+*.py[cod]

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "baifenkao": {
+      "url": "https://api.baifenkao.com/mcp"
+    }
+  }
+}
